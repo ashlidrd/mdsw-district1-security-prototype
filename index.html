@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MDSW District 1 Solo Parent Security Sandbox</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-deep: #0b223d;
+      --navy-mid: #13355c;
+      --gold-accent: #c6972b;
+      --bg-canvas: #f2f5f9;
+      --bg-surface: #ffffff;
+      --bg-soft: #f8fafc;
+      --border-soft: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      padding: 18px 24px;
+      border-bottom: 3px solid var(--gold-accent);
+    }
+
+    .app-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .app-subtitle {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin: 2px 0 0 0;
+    }
+
+    .sandbox-tag {
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .role-strip {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 24px;
+    }
+
+    .main-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 40px 18px;
+    }
+
+    .demo-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .demo-tab-btn {
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .demo-tab-btn:hover {
+      border-color: #94a3b8;
+      color: var(--text-primary);
+    }
+
+    .demo-tab-btn.active {
+      background-color: var(--navy-deep);
+      border-color: var(--navy-deep);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(11, 34, 61, 0.18);
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-heading {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 3px;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .table th {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      background-color: var(--bg-soft);
+      border-color: var(--border-soft);
+      padding: 10px 12px;
+    }
+
+    .table td {
+      font-size: 0.85rem;
+      padding: 10px 12px;
+      border-color: var(--border-soft);
+      vertical-align: middle;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-ok {
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .pill-warn {
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .pill-err {
+      background-color: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .btn-primary-navy {
+      background-color: var(--navy-deep);
+      border: 1px solid var(--navy-deep);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 7px;
+    }
+
+    .btn-primary-navy:hover {
+      background-color: var(--navy-mid);
+      color: #ffffff;
+    }
+
+    .btn-soft-action {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 7px;
+    }
+
+    .info-strip {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--navy-mid);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="main-shell py-0 d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <h1 class="app-title">MDSW District 1 Solo Parent Security Sandbox</h1>
+        <p class="app-subtitle">Case 5 Security Controls Demonstration: Access, Monitoring, Patching, and Recovery</p>
+      </div>
+      <span class="sandbox-tag">Synthetic Dummy Data Only</span>
+    </div>
+  </header>
+
+  <div class="role-strip">
+    <div class="main-shell py-0 d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <label for="roleSelect" class="fw-bold small mb-0">Active Role:</label>
+        <select id="roleSelect" class="form-select form-select-sm w-auto fw-semibold">
+          <option value="Intake Encoder">Intake Encoder</option>
+          <option value="Case / Social Worker">Case / Social Worker</option>
+          <option value="Division Head">Division Head</option>
+          <option value="IT / System Administrator" selected>IT / System Administrator</option>
+        </select>
+      </div>
+      <div id="roleInfoText" class="small text-secondary"></div>
+    </div>
+  </div>
+
+  <main class="main-shell">
+    <div id="feedbackBox"></div>
+
+    <div class="demo-tabs">
+      <button class="demo-tab-btn active" data-tab="tab-access" onclick="openTab('tab-access', this)">1. Access Control (Demo A)</button>
+      <button class="demo-tab-btn" data-tab="tab-logs" onclick="openTab('tab-logs', this)">2. Security Logs (Demo B)</button>
+      <button class="demo-tab-btn" data-tab="tab-patch" onclick="openTab('tab-patch', this)">3. Patch &amp; Updates (Demo C)</button>
+      <button class="demo-tab-btn" data-tab="tab-backup" onclick="openTab('tab-backup', this)">4. Backup &amp; Recovery (Demo D)</button>
+    </div>
+
+    <!-- 1. ACCESS CONTROL -->
+    <div id="tab-access" class="tab-panel active">
+      <div class="surface-card">
+        <div class="card-heading">District 1 Solo Parent Sample Records</div>
+        <div class="card-desc">Demonstrates least privilege and data minimization under RA 10173 across the four roles.</div>
+
+        <div id="recordNotice"></div>
+
+        <div id="recordTableWrap" class="table-responsive mb-3">
+          <table class="table table-bordered mb-0">
+            <thead>
+              <tr>
+                <th>Record ID</th>
+                <th>Dummy Name</th>
+                <th>District 1 Barangay</th>
+                <th>Case Details</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recordRows"></tbody>
+          </table>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-primary-navy" onclick="testAddRecord()">Add Sample Record</button>
+          <button class="btn btn-outline-success btn-soft-action" onclick="testApproveRecord()">Approve First Record</button>
+        </div>
+      </div>
+
+      <div class="surface-card">
+        <div class="card-heading">Staff Account Offboarding</div>
+        <div class="card-desc">Shows immediate access revocation when a staff member leaves or transfers.</div>
+
+        <div class="table-responsive">
+          <table class="table table-bordered mb-0">
+            <thead>
+              <tr>
+                <th>Personnel</th>
+                <th>Assigned Role</th>
+                <th>Account Status</th>
+                <th>Control Action</th>
+              </tr>
+            </thead>
+            <tbody id="staffRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SECURITY LOGS -->
+    <div id="tab-logs" class="tab-panel">
+      <div class="surface-card">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+          <div>
+            <div class="card-heading">Security Event Logs and Alerts</div>
+            <div class="card-desc mb-0">Simulates suspicious authentication and removable media events for incident review.</div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-outline-danger btn-soft-action" onclick="testFailedLogin()">Simulate Failed Login Burst</button>
+            <button class="btn btn-outline-dark btn-soft-action" onclick="testUsbAlert()">Simulate Unauthorized USB Event</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-bordered mb-0">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Role</th>
+                <th>Recorded Event</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody id="logRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. PATCH & UPDATES -->
+    <div id="tab-patch" class="tab-panel">
+      <div class="surface-card">
+        <div class="card-heading">District 1 Workstation Patch Status</div>
+        <div class="card-desc">Tracks vulnerability remediation on modeled office workstations before and after patching.</div>
+
+        <div class="table-responsive">
+          <table class="table table-bordered mb-0">
+            <thead>
+              <tr>
+                <th>Workstation</th>
+                <th>Identified Weakness</th>
+                <th>Patch Status</th>
+                <th>Remediation</th>
+              </tr>
+            </thead>
+            <tbody id="patchRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. BACKUP & RECOVERY -->
+    <div id="tab-backup" class="tab-panel">
+      <div class="surface-card">
+        <div class="card-heading">Backup and Restoration Simulation</div>
+        <div class="card-desc">Tests data recovery from backup against target RTO (2 hours) and RPO (15 minutes).</div>
+
+        <div class="info-strip" id="backupStatusText">
+          Current State: <span class="pill pill-ok">Healthy (3 Dummy Records Available)</span>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-outline-danger btn-soft-action" onclick="testDataLoss()">1. Simulate Record Loss</button>
+          <button class="btn btn-primary-navy" onclick="testRestore()">2. Restore From Backup</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const roleNotes = {
+      'Intake Encoder': 'Can add basic intake entries only; case details, approvals, and admin actions are restricted.',
+      'Case / Social Worker': 'Can view case details for solo parent assessment; cannot approve aid or manage system.',
+      'Division Head': 'Can view case details and approve assistance; cannot manage user accounts or system updates.',
+      'IT / System Administrator': 'Manages accounts, offboarding, updates, and backups; blocked from viewing solo parent case details.'
+    };
+
+    let currentRole = 'IT / System Administrator';
+    let dataLost = false;
+
+    let records = [
+      { id: 'SP-D1-01', name: 'Maria Santos (Dummy)', brgy: 'Brgy. 128, Tondo I', notes: 'Medical assistance assessment', status: 'Pending' },
+      { id: 'SP-D1-02', name: 'Jocelyn Reyes (Dummy)', brgy: 'Brgy. 291, Binondo', notes: 'Educational aid verified', status: 'Approved' },
+      { id: 'SP-D1-03', name: 'Rowena Cruz (Dummy)', brgy: 'Brgy. 285, San Nicolas', notes: 'Food and crisis support intake', status: 'Pending' }
+    ];
+
+    let staffList = [
+      { name: 'M. Santos', role: 'Intake Encoder', active: true },
+      { name: 'A. Reyes', role: 'Case / Social Worker', active: true },
+      { name: 'E. Bautista', role: 'Division Head', active: true },
+      { name: 'J. Morales', role: 'Intake Encoder', active: false }
+    ];
+
+    let patchList = [
+      { pc: 'PC-D1-01 (Intake Desk)', issue: 'Pending OS security update', patched: false },
+      { pc: 'PC-D1-02 (Case Desk)', issue: 'Outdated browser security patch', patched: false },
+      { pc: 'PC-D1-03 (Admin Desk)', issue: 'Auto screen-lock policy', patched: true }
+    ];
+
+    let logs = [
+      { time: '08:00:00', role: 'System', event: 'Scheduled backup snapshot verified', result: 'ALLOWED' }
+    ];
+
+    function nowTime() {
+      const d = new Date();
+      return d.toTimeString().split(' ')[0];
+    }
+
+    function addLog(event, result) {
+      logs.unshift({
+        time: nowTime(),
+        role: currentRole,
+        event: event,
+        result: result
+      });
+      renderLogs();
+    }
+
+    function showMsg(type, text) {
+      const cls = type === 'ok' ? 'alert-success' : (type === 'warn' ? 'alert-warning' : 'alert-danger');
+      document.getElementById('feedbackBox').innerHTML = `
+        <div class="alert ${cls} py-2 px-3 small fw-medium mb-3">${text}</div>
+      `;
+    }
+
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      document.querySelectorAll('.demo-tab-btn').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function renderAll() {
+      document.getElementById('roleInfoText').textContent = roleNotes[currentRole];
+      renderRecords();
+      renderStaff();
+      renderPatch();
+      renderLogs();
+    }
+
+    function renderRecords() {
+      const notice = document.getElementById('recordNotice');
+      const wrap = document.getElementById('recordTableWrap');
+      const tbody = document.getElementById('recordRows');
+
+      if (currentRole === 'IT / System Administrator') {
+        notice.innerHTML = `<div class="alert alert-danger py-2 px-3 small mb-3">Access Denied: IT / System Administrator cannot view solo parent records due to role separation.</div>`;
+        wrap.style.display = 'none';
+        return;
+      }
+
+      wrap.style.display = 'block';
+      if (currentRole === 'Intake Encoder') {
+        notice.innerHTML = `<div class="info-strip">Least Privilege Active: Case details are hidden from the Intake Encoder role.</div>`;
+      } else {
+        notice.innerHTML = '';
+      }
+
+      if (dataLost) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger fw-semibold py-3">Records unavailable due to simulated data loss. Open Tab 4 to restore from backup.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = records.map(r => {
+        const detailText = currentRole === 'Intake Encoder' ? 'Hidden' : r.notes;
+        const badge = r.status === 'Approved'
+          ? `<span class="pill pill-ok">Approved</span>`
+          : `<span class="pill pill-warn">Pending</span>`;
+        return `
+          <tr>
+            <td class="fw-semibold">${r.id}</td>
+            <td>${r.name}</td>
+            <td>${r.brgy}</td>
+            <td>${detailText}</td>
+            <td>${badge}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function testAddRecord() {
+      if (currentRole !== 'Intake Encoder') {
+        addLog('Attempted to add sample record', 'DENIED');
+        showMsg('no', 'Access Denied: Only Intake Encoder can add sample records.');
+        return;
+      }
+      if (dataLost) {
+        showMsg('warn', 'Cannot add record while data loss simulation is active.');
+        return;
+      }
+      const num = records.length + 1;
+      records.push({
+        id: `SP-D1-0${num}`,
+        name: `Sample Parent ${num} (Dummy)`,
+        brgy: 'Brgy. 105, Tondo I',
+        notes: 'New intake entry',
+        status: 'Pending'
+      });
+      addLog('Added sample solo parent record', 'ALLOWED');
+      showMsg('ok', 'Sample record added.');
+      renderRecords();
+    }
+
+    function testApproveRecord() {
+      if (currentRole !== 'Division Head') {
+        addLog('Attempted to approve record', 'DENIED');
+        showMsg('no', 'Access Denied: Only Division Head can approve records.');
+        return;
+      }
+      if (records.length > 0) {
+        records[0].status = 'Approved';
+        addLog('Approved solo parent record', 'ALLOWED');
+        showMsg('ok', 'First record marked as Approved.');
+        renderRecords();
+      }
+    }
+
+    function renderStaff() {
+      const tbody = document.getElementById('staffRows');
+      tbody.innerHTML = staffList.map((s, i) => {
+        const st = s.active
+          ? `<span class="pill pill-ok">Active</span>`
+          : `<span class="pill pill-err">Revoked</span>`;
+        const btnText = s.active ? 'Revoke Access' : 'Restore Access';
+        return `
+          <tr>
+            <td class="fw-semibold">${s.name}</td>
+            <td>${s.role}</td>
+            <td>${st}</td>
+            <td><button class="btn btn-sm btn-outline-danger" onclick="toggleStaff(${i})">${btnText}</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function toggleStaff(i) {
+      if (currentRole !== 'IT / System Administrator') {
+        addLog('Attempted to modify staff access', 'DENIED');
+        showMsg('no', 'Access Denied: Only IT / System Administrator can revoke or restore access.');
+        return;
+      }
+      staffList[i].active = !staffList[i].active;
+      const msg = staffList[i].active
+        ? `Restored access for ${staffList[i].name}`
+        : `Revoked access for ${staffList[i].name}`;
+      addLog(msg, 'ALLOWED');
+      showMsg('ok', msg);
+      renderStaff();
+    }
+
+    function testFailedLogin() {
+      addLog('Alert: Repeated failed login attempts detected', 'ALERT');
+      showMsg('warn', 'Alert logged: Repeated failed login attempts detected.');
+    }
+
+    function testUsbAlert() {
+      addLog('Alert: Unauthorized USB file transfer blocked', 'ALERT');
+      showMsg('warn', 'Alert logged: Unauthorized USB file transfer blocked.');
+    }
+
+    function renderPatch() {
+      const tbody = document.getElementById('patchRows');
+      tbody.innerHTML = patchList.map((p, i) => {
+        const st = p.patched
+          ? `<span class="pill pill-ok">Patched</span>`
+          : `<span class="pill pill-err">Unpatched</span>`;
+        const btn = p.patched
+          ? `<span class="text-secondary small">Verified</span>`
+          : `<button class="btn btn-primary-navy" onclick="applyPatch(${i})">Apply Patch</button>`;
+        return `
+          <tr>
+            <td class="fw-semibold">${p.pc}</td>
+            <td>${p.issue}</td>
+            <td>${st}</td>
+            <td>${btn}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function applyPatch(i) {
+      if (currentRole !== 'IT / System Administrator') {
+        addLog('Attempted to apply workstation patch', 'DENIED');
+        showMsg('no', 'Access Denied: Only IT / System Administrator can apply workstation patches.');
+        return;
+      }
+      patchList[i].patched = true;
+      addLog(`Applied patch on ${patchList[i].pc}`, 'ALLOWED');
+      showMsg('ok', `Patch applied and verified on ${patchList[i].pc}.`);
+      renderPatch();
+    }
+
+    function testDataLoss() {
+      if (currentRole !== 'IT / System Administrator') {
+        addLog('Attempted to simulate data loss', 'DENIED');
+        showMsg('no', 'Access Denied: Only IT / System Administrator can run backup and recovery tests.');
+        return;
+      }
+      dataLost = true;
+      document.getElementById('backupStatusText').innerHTML = `Current State: <span class="pill pill-err">Simulated Data Loss (0 Records Visible)</span>`;
+      addLog('Simulated solo parent record loss', 'ALERT');
+      showMsg('warn', 'Data loss simulated. Click Restore From Backup to recover.');
+      renderRecords();
+    }
+
+    function testRestore() {
+      if (currentRole !== 'IT / System Administrator') {
+        addLog('Attempted to restore backup', 'DENIED');
+        showMsg('no', 'Access Denied: Only IT / System Administrator can restore backups.');
+        return;
+      }
+      dataLost = false;
+      document.getElementById('backupStatusText').innerHTML = `Current State: <span class="pill pill-ok">Restored in 1.2s (Within RTO and RPO Targets)</span>`;
+      addLog('Restored solo parent records from backup (1.2s)', 'ALLOWED');
+      showMsg('ok', 'Records restored in 1.2 seconds, meeting RTO and RPO targets.');
+      renderRecords();
+    }
+
+    function renderLogs() {
+      const tbody = document.getElementById('logRows');
+      tbody.innerHTML = logs.map(l => {
+        const badge = l.result === 'ALLOWED'
+          ? `<span class="pill pill-ok">ALLOWED</span>`
+          : `<span class="pill pill-err">${l.result}</span>`;
+        return `
+          <tr>
+            <td>${l.time}</td>
+            <td>${l.role}</td>
+            <td>${l.event}</td>
+            <td>${badge}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('roleSelect').addEventListener('change', function (e) {
+      currentRole = e.target.value;
+      addLog(`Switched active role to ${currentRole}`, 'ALLOWED');
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
