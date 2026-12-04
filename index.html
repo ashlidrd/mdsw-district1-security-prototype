@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MDSW District 1 | Solo Parent Security &amp; Continuity Portal</title>
+  <title>MDSW District 1 Solo Parent Security Portal</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -31,8 +31,8 @@
       color: var(--text-primary);
       margin: 0;
       padding: 0;
-      font-size: 0.92rem;
-      line-height: 1.5;
+      font-size: 0.93rem;
+      line-height: 1.55;
     }
 
     .app-header {
@@ -43,8 +43,8 @@
     }
 
     .seal-badge {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background-color: rgba(255, 255, 255, 0.12);
       border: 2px solid var(--gold-accent);
@@ -52,16 +52,14 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
+      font-size: 0.8rem;
       color: #ffffff;
       flex-shrink: 0;
     }
 
     .app-title {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
       margin: 0;
     }
 
@@ -71,97 +69,26 @@
       margin: 2px 0 0 0;
     }
 
-    .sandbox-tag {
-      background-color: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #f8fafc;
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-
     .main-shell {
-      max-width: 1120px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 24px 18px 42px 18px;
+      padding: 24px 18px 40px 18px;
     }
 
-    /* AUTH SCREEN */
-    .auth-wrapper {
-      max-width: 920px;
-      margin: 28px auto;
-      padding: 0 16px;
-    }
-
-    .auth-card {
+    .auth-box {
+      max-width: 430px;
+      margin: 38px auto;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(11, 34, 61, 0.07);
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 6px 20px rgba(11, 34, 61, 0.06);
     }
 
-    .auth-side {
-      background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
-      color: #ffffff;
-      padding: 28px;
-      height: 100%;
-    }
-
-    .auth-form-area {
-      padding: 28px;
-    }
-
-    .quick-role-card {
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 9px 12px;
-      background-color: var(--bg-soft);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      margin-bottom: 8px;
-    }
-
-    .quick-role-card:hover {
-      border-color: var(--navy-mid);
-      background-color: #eef4fc;
-    }
-
-    .quick-role-card.selected {
-      border-color: var(--navy-deep);
-      background-color: #e6effb;
-      box-shadow: inset 3px 0 0 var(--navy-deep);
-    }
-
-    /* PORTAL SCREEN */
     .session-bar {
       background-color: var(--bg-surface);
       border-bottom: 1px solid var(--border-soft);
       padding: 12px 24px;
-    }
-
-    .metric-box {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 14px 16px;
-      height: 100%;
-    }
-
-    .metric-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
-    }
-
-    .metric-val {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--navy-deep);
-      margin-top: 2px;
     }
 
     .demo-tabs {
@@ -177,21 +104,14 @@
       border: 1px solid var(--border-soft);
       border-radius: 8px;
       padding: 9px 15px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      transition: all 0.15s ease;
-    }
-
-    .demo-tab-btn:hover {
-      border-color: #94a3b8;
-      color: var(--text-primary);
     }
 
     .demo-tab-btn.active {
       background-color: var(--navy-deep);
       border-color: var(--navy-deep);
       color: #ffffff;
-      box-shadow: 0 2px 6px rgba(11, 34, 61, 0.18);
     }
 
     .surface-card {
@@ -204,7 +124,7 @@
     }
 
     .card-heading {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--navy-deep);
       margin-bottom: 3px;
@@ -213,7 +133,7 @@
     .card-desc {
       font-size: 0.82rem;
       color: var(--text-secondary);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .tab-panel {
@@ -236,7 +156,7 @@
     }
 
     .table td {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       padding: 10px 12px;
       border-color: var(--border-soft);
       vertical-align: middle;
@@ -248,7 +168,6 @@
       border-radius: 6px;
       font-size: 0.73rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
     }
 
     .pill-ok {
@@ -270,9 +189,9 @@
       background-color: var(--navy-deep);
       border: 1px solid var(--navy-deep);
       color: #ffffff;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 7px;
     }
 
@@ -281,255 +200,170 @@
       color: #ffffff;
     }
 
-    .btn-soft-action {
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 7px 13px;
-      border-radius: 7px;
-    }
-
     .info-strip {
       background-color: var(--bg-soft);
       border: 1px solid var(--border-soft);
       border-left: 4px solid var(--navy-mid);
       border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 0.82rem;
+      padding: 11px 14px;
+      font-size: 0.84rem;
       color: var(--text-secondary);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
   </style>
 </head>
 <body>
 
   <header class="app-header">
-    <div class="main-shell py-0 d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <div class="d-flex align-items-center gap-3">
-        <div class="seal-badge">D1</div>
-        <div>
-          <h1 class="app-title">MDSW District 1 Solo Parent Security Portal</h1>
-          <p class="app-subtitle">Case 5 Controlled Sandbox: Authentication, RBAC, Monitoring, Patching, and Recovery</p>
-        </div>
+    <div class="main-shell py-0 d-flex align-items-center gap-3">
+      <div class="seal-badge">D1</div>
+      <div>
+        <h1 class="app-title">MDSW District 1 Solo Parent Security Portal</h1>
+        <p class="app-subtitle">Manila Department of Social Welfare | District 1 Solo Parent Sandbox</p>
       </div>
-      <span class="sandbox-tag">Synthetic Dummy Data Only</span>
     </div>
   </header>
 
-  <!-- LOGIN / SIGN UP VIEW -->
-  <div id="authScreen" class="auth-wrapper">
-    <div class="auth-card">
-      <div class="row g-0">
-        <div class="col-lg-5">
-          <div class="auth-side d-flex flex-column justify-content-between">
-            <div>
-              <span class="badge bg-warning text-dark mb-3">RA 10173 &amp; NIST CSF 2.0</span>
-              <h2 class="h5 fw-bold mb-2">District 1 Staff Access Gateway</h2>
-              <p class="small text-light opacity-75 mb-3">
-                Every sign-in, failed login attempt, and new staff registration is recorded directly in the Security Operations Log.
-              </p>
-              <div class="small border-top border-secondary pt-3">
-                <div class="fw-semibold mb-1">Sandbox Test Capabilities:</div>
-                <ul class="ps-3 mb-0 opacity-75">
-                  <li>Role-based sign-in across 4 MDSW roles</li>
-                  <li>Blocked login test for revoked staff</li>
-                  <li>New staff registration with clearance check</li>
-                  <li>Live audit trail in Security Logs tab</li>
-                </ul>
-              </div>
-            </div>
-            <div class="small opacity-75 mt-4 pt-2 border-top border-secondary">
-              Manila Department of Social Welfare (District 1)
-            </div>
-          </div>
+  <div id="authScreen" class="px-3">
+    <div class="auth-box">
+      <ul class="nav nav-pills nav-fill mb-3">
+        <li class="nav-item">
+          <button class="nav-link active fw-semibold btn-sm" id="tabLoginBtn" onclick="switchAuth('login')">Log In</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link fw-semibold btn-sm" id="tabSignupBtn" onclick="switchAuth('signup')">Sign Up</button>
+        </li>
+      </ul>
+
+      <div id="authAlert"></div>
+
+      <div id="loginBox">
+        <div class="mb-2">
+          <label class="form-label small fw-semibold mb-1">Select Staff Account</label>
+          <select id="quickAccountSelect" class="form-select form-select-sm" onchange="fillAccount(this.value)"></select>
         </div>
-
-        <div class="col-lg-7">
-          <div class="auth-form-area">
-            <ul class="nav nav-pills mb-3" id="authModeTabs">
-              <li class="nav-item">
-                <button class="nav-link active fw-semibold btn-sm" id="btnShowLogin" onclick="switchAuthMode('login')">Staff Sign In</button>
-              </li>
-              <li class="nav-item">
-                <button class="nav-link fw-semibold btn-sm" id="btnShowSignup" onclick="switchAuthMode('signup')">Register Dummy Staff</button>
-              </li>
-            </ul>
-
-            <div id="authAlertBox"></div>
-
-            <!-- SIGN IN FORM -->
-            <div id="loginFormPane">
-              <div class="small fw-semibold text-secondary mb-2">1. Select a Dummy Staff Account (One-Click Fill):</div>
-              <div id="quickAccountList" class="mb-3"></div>
-
-              <div class="row g-2 mb-3">
-                <div class="col-sm-6">
-                  <label class="form-label small fw-semibold mb-1">Username</label>
-                  <input type="text" id="loginUsername" class="form-control form-control-sm" value="m.santos">
-                </div>
-                <div class="col-sm-6">
-                  <label class="form-label small fw-semibold mb-1">Passcode (Dummy)</label>
-                  <input type="password" id="loginPassword" class="form-control form-control-sm" value="MDSW@2026">
-                </div>
-              </div>
-
-              <div class="d-flex flex-wrap gap-2">
-                <button class="btn btn-primary-navy" onclick="handleLogin()">Sign In to Portal</button>
-                <button class="btn btn-outline-danger btn-soft-action" onclick="simulateWrongPassword()">Test Wrong Password</button>
-              </div>
-            </div>
-
-            <!-- SIGN UP FORM -->
-            <div id="signupFormPane" style="display: none;">
-              <p class="small text-secondary mb-3">
-                Create a fictional staff account to test onboarding. New accounts are added to the RBAC Offboarding roster and logged.
-              </p>
-              <div class="mb-2">
-                <label class="form-label small fw-semibold mb-1">Full Name (Fictional)</label>
-                <input type="text" id="signupFullname" class="form-control form-control-sm" placeholder="e.g., C. Mendoza">
-              </div>
-              <div class="row g-2 mb-2">
-                <div class="col-sm-6">
-                  <label class="form-label small fw-semibold mb-1">Username</label>
-                  <input type="text" id="signupUsername" class="form-control form-control-sm" placeholder="e.g., c.mendoza">
-                </div>
-                <div class="col-sm-6">
-                  <label class="form-label small fw-semibold mb-1">Assigned MDSW Role</label>
-                  <select id="signupRole" class="form-select form-select-sm">
-                    <option value="Intake Encoder">Intake Encoder</option>
-                    <option value="Case / Social Worker">Case / Social Worker</option>
-                    <option value="Division Head">Division Head</option>
-                    <option value="IT / System Administrator">IT / System Administrator</option>
-                  </select>
-                </div>
-              </div>
-              <div class="mb-3">
-                <label class="form-label small fw-semibold mb-1">Passcode (Dummy)</label>
-                <input type="password" id="signupPassword" class="form-control form-control-sm" value="MDSW@2026">
-              </div>
-              <button class="btn btn-primary-navy" onclick="handleSignup()">Register &amp; Sign In</button>
-            </div>
-          </div>
+        <div class="mb-2">
+          <label class="form-label small fw-semibold mb-1">Username</label>
+          <input type="text" id="loginUser" class="form-control form-control-sm" value="m.santos">
         </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold mb-1">Password</label>
+          <input type="password" id="loginPass" class="form-control form-control-sm" value="123456">
+        </div>
+        <button class="btn btn-primary-navy w-100" onclick="doLogin()">Log In</button>
+      </div>
+
+      <div id="signupBox" style="display: none;">
+        <div class="mb-2">
+          <label class="form-label small fw-semibold mb-1">Full Name</label>
+          <input type="text" id="signupName" class="form-control form-control-sm" placeholder="Example: C. Mendoza">
+        </div>
+        <div class="mb-2">
+          <label class="form-label small fw-semibold mb-1">Username</label>
+          <input type="text" id="signupUser" class="form-control form-control-sm" placeholder="Example: c.mendoza">
+        </div>
+        <div class="mb-2">
+          <label class="form-label small fw-semibold mb-1">Assigned Role</label>
+          <select id="signupRole" class="form-select form-select-sm">
+            <option value="Intake Encoder">Intake Encoder</option>
+            <option value="Case / Social Worker">Case / Social Worker</option>
+            <option value="Division Head">Division Head</option>
+            <option value="IT / System Administrator">IT / System Administrator</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold mb-1">Password</label>
+          <input type="password" id="signupPass" class="form-control form-control-sm" value="123456">
+        </div>
+        <button class="btn btn-primary-navy w-100" onclick="doSignup()">Create Account &amp; Log In</button>
       </div>
     </div>
   </div>
 
-  <!-- MAIN PORTAL VIEW -->
   <div id="portalScreen" style="display: none;">
     <div class="session-bar">
       <div class="main-shell py-0 d-flex flex-wrap justify-content-between align-items-center gap-2">
         <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="small text-secondary">Signed in as:</span>
-          <span class="fw-bold small" id="activeUserLabel">M. Santos</span>
-          <span class="pill pill-ok" id="activeRoleBadge">Intake Encoder</span>
+          <span class="fw-bold small" id="currentUserText"></span>
+          <span class="pill pill-ok" id="currentRoleBadge"></span>
         </div>
         <div class="d-flex flex-wrap align-items-center gap-2">
-          <select id="quickRoleSwitcher" class="form-select form-select-sm w-auto" title="Quick Role Switcher"></select>
-          <button class="btn btn-sm btn-outline-secondary fw-semibold" onclick="logoutToGateway()">Sign Out</button>
+          <select id="roleSwitcher" class="form-select form-select-sm w-auto"></select>
+          <button class="btn btn-sm btn-outline-secondary fw-semibold" onclick="doLogout()">Log Out</button>
         </div>
       </div>
     </div>
 
     <main class="main-shell">
-      <div id="feedbackBox"></div>
-
-      <div class="row g-2 mb-3">
-        <div class="col-6 col-md-3">
-          <div class="metric-box">
-            <div class="metric-label">Sample Records</div>
-            <div class="metric-val" id="metricRecords">3 Active</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="metric-box">
-            <div class="metric-label">Staff Accounts</div>
-            <div class="metric-val" id="metricStaff">3 Active / 1 Revoked</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="metric-box">
-            <div class="metric-label">Security Events</div>
-            <div class="metric-val" id="metricLogs">1 Logged</div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="metric-box">
-            <div class="metric-label">Workstation Patches</div>
-            <div class="metric-val" id="metricPatches">1 / 3 Updated</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="info-strip" id="roleInfoText"></div>
+      <div id="portalAlert"></div>
+      <div class="info-strip" id="roleSummary"></div>
 
       <div class="demo-tabs">
-        <button class="demo-tab-btn active" data-tab="tab-access" onclick="openTab('tab-access', this)">1. Access Control (Demo A)</button>
-        <button class="demo-tab-btn" data-tab="tab-logs" onclick="openTab('tab-logs', this)">2. Security Logs (Demo B)</button>
-        <button class="demo-tab-btn" data-tab="tab-patch" onclick="openTab('tab-patch', this)">3. Patch &amp; Updates (Demo C)</button>
-        <button class="demo-tab-btn" data-tab="tab-backup" onclick="openTab('tab-backup', this)">4. Backup &amp; Recovery (Demo D)</button>
+        <button class="demo-tab-btn active" data-tab="tab-access" onclick="openTab('tab-access', this)">1. Access Control</button>
+        <button class="demo-tab-btn" data-tab="tab-logs" onclick="openTab('tab-logs', this)">2. Security Logs</button>
+        <button class="demo-tab-btn" data-tab="tab-patch" onclick="openTab('tab-patch', this)">3. Patch &amp; Updates</button>
+        <button class="demo-tab-btn" data-tab="tab-backup" onclick="openTab('tab-backup', this)">4. Backup &amp; Recovery</button>
       </div>
 
-      <!-- 1. ACCESS CONTROL -->
       <div id="tab-access" class="tab-panel active">
         <div class="surface-card">
-          <div class="card-heading">District 1 Solo Parent Sample Records</div>
-          <div class="card-desc">Enforces least privilege and data minimization under RA 10173 based on your signed-in role.</div>
+          <div class="card-heading">District 1 Solo Parent Records</div>
+          <div class="card-desc">Shows what the active role is allowed to view, add, or approve under RA 10173.</div>
 
-          <div id="recordNotice"></div>
+          <div id="recordAlert"></div>
 
-          <div id="recordTableWrap" class="table-responsive mb-3">
+          <div id="recordWrap" class="table-responsive mb-3">
             <table class="table table-bordered mb-0">
               <thead>
                 <tr>
                   <th>Record ID</th>
-                  <th>Dummy Name</th>
-                  <th>District 1 Barangay</th>
+                  <th>Name</th>
+                  <th>Barangay (District 1)</th>
                   <th>Case Details</th>
                   <th>Status</th>
                 </tr>
               </thead>
-              <tbody id="recordRows"></tbody>
+              <tbody id="recordBody"></tbody>
             </table>
           </div>
 
           <div class="d-flex flex-wrap gap-2">
-            <button class="btn btn-primary-navy" onclick="testAddRecord()">Add Sample Record</button>
-            <button class="btn btn-outline-success btn-soft-action" onclick="testApproveRecord()">Approve First Record</button>
+            <button class="btn btn-primary-navy" onclick="addRecord()">Add Record</button>
+            <button class="btn btn-sm btn-outline-success fw-semibold" onclick="approveRecord()">Approve First Record</button>
           </div>
         </div>
 
         <div class="surface-card">
-          <div class="card-heading">Staff Account Roster &amp; Offboarding</div>
-          <div class="card-desc">Revoking an account immediately blocks that user from signing in on the login screen.</div>
+          <div class="card-heading">Staff Accounts &amp; Offboarding</div>
+          <div class="card-desc">Revoking an account blocks log in immediately and records the action in Security Logs.</div>
 
           <div class="table-responsive">
             <table class="table table-bordered mb-0">
               <thead>
                 <tr>
                   <th>Username</th>
-                  <th>Personnel Name</th>
-                  <th>Assigned Role</th>
+                  <th>Staff Name</th>
+                  <th>Role</th>
                   <th>Status</th>
-                  <th>Control Action</th>
+                  <th>Action</th>
                 </tr>
               </thead>
-              <tbody id="staffRows"></tbody>
+              <tbody id="staffBody"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- 2. SECURITY LOGS -->
       <div id="tab-logs" class="tab-panel">
         <div class="surface-card">
           <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
             <div>
-              <div class="card-heading">Security Event Logs and Authentication Trail</div>
-              <div class="card-desc mb-0">Tracks all logins, sign-ups, blocked access attempts, and simulated SOC alerts.</div>
+              <div class="card-heading">Security Logs</div>
+              <div class="card-desc mb-0">Records all log ins, sign ups, blocked actions, and security alerts.</div>
             </div>
             <div class="d-flex flex-wrap gap-2">
-              <button class="btn btn-outline-danger btn-soft-action" onclick="testFailedLogin()">Simulate Failed Login Burst</button>
-              <button class="btn btn-outline-dark btn-soft-action" onclick="testUsbAlert()">Simulate Unauthorized USB Event</button>
+              <button class="btn btn-sm btn-outline-danger fw-semibold" onclick="triggerLoginAlert()">Failed Login Alert</button>
+              <button class="btn btn-sm btn-outline-dark fw-semibold" onclick="triggerUsbAlert()">USB Block Alert</button>
             </div>
           </div>
 
@@ -539,51 +373,49 @@
                 <tr>
                   <th>Time</th>
                   <th>User / Role</th>
-                  <th>Recorded Event</th>
+                  <th>Activity</th>
                   <th>Result</th>
                 </tr>
               </thead>
-              <tbody id="logRows"></tbody>
+              <tbody id="logBody"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- 3. PATCH & UPDATES -->
       <div id="tab-patch" class="tab-panel">
         <div class="surface-card">
-          <div class="card-heading">District 1 Workstation Patch Status</div>
-          <div class="card-desc">Tracks vulnerability remediation on modeled office workstations before and after patching.</div>
+          <div class="card-heading">Workstation Updates</div>
+          <div class="card-desc">Apply security updates on District 1 workstations as IT / System Administrator.</div>
 
           <div class="table-responsive">
             <table class="table table-bordered mb-0">
               <thead>
                 <tr>
                   <th>Workstation</th>
-                  <th>Identified Weakness</th>
-                  <th>Patch Status</th>
-                  <th>Remediation</th>
+                  <th>Security Issue</th>
+                  <th>Status</th>
+                  <th>Action</th>
                 </tr>
               </thead>
-              <tbody id="patchRows"></tbody>
+              <tbody id="patchBody"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- 4. BACKUP & RECOVERY -->
       <div id="tab-backup" class="tab-panel">
         <div class="surface-card">
-          <div class="card-heading">Backup and Restoration Simulation</div>
-          <div class="card-desc">Tests data recovery from backup against target RTO (2 hours) and RPO (15 minutes).</div>
+          <div class="card-heading">Backup &amp; Recovery</div>
+          <div class="card-desc">Target Recovery Time (RTO): 2 hours | Target Data Loss Limit (RPO): 15 minutes.</div>
 
-          <div class="info-strip" id="backupStatusText">
-            Current State: <span class="pill pill-ok">Healthy (3 Dummy Records Available)</span>
+          <div class="info-strip" id="backupText">
+            Status: <span class="pill pill-ok">Healthy (3 Records)</span>
           </div>
 
           <div class="d-flex flex-wrap gap-2">
-            <button class="btn btn-outline-danger btn-soft-action" onclick="testDataLoss()">1. Simulate Record Loss</button>
-            <button class="btn btn-primary-navy" onclick="testRestore()">2. Restore From Backup</button>
+            <button class="btn btn-sm btn-outline-danger fw-semibold" onclick="simLoss()">1. Simulate Data Loss</button>
+            <button class="btn btn-primary-navy" onclick="restoreData()">2. Restore Backup</button>
           </div>
         </div>
       </div>
@@ -591,252 +423,205 @@
   </div>
 
   <script>
-    const roleNotes = {
-      'Intake Encoder': 'Can add basic intake entries only; case details, approvals, and admin actions are restricted.',
-      'Case / Social Worker': 'Can view case details for solo parent assessment; cannot approve aid or manage system.',
-      'Division Head': 'Can view case details and approve assistance; cannot manage user accounts or system updates.',
-      'IT / System Administrator': 'Manages accounts, offboarding, updates, and backups; blocked from viewing solo parent case details.'
+    const roleDesc = {
+      'Intake Encoder': 'Can add basic solo parent records only; case details, approvals, and admin tools are blocked.',
+      'Case / Social Worker': 'Can view solo parent case details; cannot approve assistance or manage users and updates.',
+      'Division Head': 'Can view case details and approve assistance records; cannot manage users or workstation updates.',
+      'IT / System Administrator': 'Manages staff accounts, offboarding, updates, and backups; blocked from viewing solo parent records.'
     };
 
-    let staffList = [
-      { username: 'm.santos', name: 'M. Santos', role: 'Intake Encoder', password: 'MDSW@2026', active: true },
-      { username: 'a.reyes', name: 'A. Reyes', role: 'Case / Social Worker', password: 'MDSW@2026', active: true },
-      { username: 'e.bautista', name: 'E. Bautista', role: 'Division Head', password: 'MDSW@2026', active: true },
-      { username: 'r.delacruz', name: 'R. Dela Cruz', role: 'IT / System Administrator', password: 'MDSW@2026', active: true },
-      { username: 'j.morales', name: 'J. Morales (Offboarded)', role: 'Intake Encoder', password: 'MDSW@2026', active: false }
+    let users = [
+      { username: 'm.santos', name: 'M. Santos', role: 'Intake Encoder', password: '123456', active: true },
+      { username: 'a.reyes', name: 'A. Reyes', role: 'Case / Social Worker', password: '123456', active: true },
+      { username: 'e.bautista', name: 'E. Bautista', role: 'Division Head', password: '123456', active: true },
+      { username: 'r.delacruz', name: 'R. Dela Cruz', role: 'IT / System Administrator', password: '123456', active: true },
+      { username: 'j.morales', name: 'J. Morales', role: 'Intake Encoder', password: '123456', active: false }
     ];
 
-    let currentUser = staffList[0];
-    let dataLost = false;
+    let activeUser = users[0];
+    let lostData = false;
 
     let records = [
-      { id: 'SP-D1-01', name: 'Maria Santos (Dummy)', brgy: 'Brgy. 128, Tondo I', notes: 'Medical assistance assessment', status: 'Pending' },
-      { id: 'SP-D1-02', name: 'Jocelyn Reyes (Dummy)', brgy: 'Brgy. 291, Binondo', notes: 'Educational aid verified', status: 'Approved' },
-      { id: 'SP-D1-03', name: 'Rowena Cruz (Dummy)', brgy: 'Brgy. 285, San Nicolas', notes: 'Food and crisis support intake', status: 'Pending' }
+      { id: 'SP-D1-01', name: 'Maria Santos', brgy: 'Brgy. 128, Tondo I', notes: 'Medical aid request', status: 'Pending' },
+      { id: 'SP-D1-02', name: 'Jocelyn Reyes', brgy: 'Brgy. 291, Binondo', notes: 'Educational aid verified', status: 'Approved' },
+      { id: 'SP-D1-03', name: 'Rowena Cruz', brgy: 'Brgy. 285, San Nicolas', notes: 'Food assistance intake', status: 'Pending' }
     ];
 
-    let patchList = [
-      { pc: 'PC-D1-01 (Intake Desk)', issue: 'Pending OS security update', patched: false },
-      { pc: 'PC-D1-02 (Case Desk)', issue: 'Outdated browser security patch', patched: false },
-      { pc: 'PC-D1-03 (Admin Desk)', issue: 'Auto screen-lock policy', patched: true }
+    let patches = [
+      { pc: 'PC-D1-01 (Intake Desk)', issue: 'OS security update pending', done: false },
+      { pc: 'PC-D1-02 (Case Desk)', issue: 'Browser security update pending', done: false },
+      { pc: 'PC-D1-03 (Admin Desk)', issue: 'Auto screen-lock policy', done: true }
     ];
 
     let logs = [
-      { time: '08:00:00', actor: 'System Scheduler', event: 'Daily encrypted backup snapshot verified', result: 'ALLOWED' }
+      { time: '08:00:00', actor: 'System', activity: 'Backup snapshot verified', result: 'ALLOWED' }
     ];
 
-    function nowTime() {
+    function nowStr() {
       return new Date().toTimeString().split(' ')[0];
     }
 
-    function addLog(actorText, eventText, resultText) {
-      logs.unshift({
-        time: nowTime(),
-        actor: actorText,
-        event: eventText,
-        result: resultText
-      });
+    function pushLog(actor, activity, result) {
+      logs.unshift({ time: nowStr(), actor, activity, result });
       renderLogs();
-      updateMetrics();
     }
 
-    function showAuthAlert(type, text) {
+    function showAuthMsg(type, msg) {
       const cls = type === 'ok' ? 'alert-success' : 'alert-danger';
-      document.getElementById('authAlertBox').innerHTML = `
-        <div class="alert ${cls} py-2 px-3 small mb-3">${text}</div>
-      `;
+      document.getElementById('authAlert').innerHTML = `<div class="alert ${cls} py-2 px-3 small mb-3">${msg}</div>`;
     }
 
-    function showMsg(type, text) {
+    function showPortalMsg(type, msg) {
       const cls = type === 'ok' ? 'alert-success' : (type === 'warn' ? 'alert-warning' : 'alert-danger');
-      document.getElementById('feedbackBox').innerHTML = `
-        <div class="alert ${cls} py-2 px-3 small fw-medium mb-3">${text}</div>
-      `;
+      document.getElementById('portalAlert').innerHTML = `<div class="alert ${cls} py-2 px-3 small fw-medium mb-3">${msg}</div>`;
     }
 
-    function switchAuthMode(mode) {
-      document.getElementById('authAlertBox').innerHTML = '';
+    function switchAuth(mode) {
+      document.getElementById('authAlert').innerHTML = '';
       if (mode === 'login') {
-        document.getElementById('loginFormPane').style.display = 'block';
-        document.getElementById('signupFormPane').style.display = 'none';
-        document.getElementById('btnShowLogin').classList.add('active');
-        document.getElementById('btnShowSignup').classList.remove('active');
+        document.getElementById('loginBox').style.display = 'block';
+        document.getElementById('signupBox').style.display = 'none';
+        document.getElementById('tabLoginBtn').classList.add('active');
+        document.getElementById('tabSignupBtn').classList.remove('active');
       } else {
-        document.getElementById('loginFormPane').style.display = 'none';
-        document.getElementById('signupFormPane').style.display = 'block';
-        document.getElementById('btnShowLogin').classList.remove('active');
-        document.getElementById('btnShowSignup').classList.add('active');
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('signupBox').style.display = 'block';
+        document.getElementById('tabLoginBtn').classList.remove('active');
+        document.getElementById('tabSignupBtn').classList.add('active');
       }
     }
 
-    function renderQuickAccounts() {
-      const container = document.getElementById('quickAccountList');
-      const selectedUser = document.getElementById('loginUsername').value.trim().toLowerCase();
-
-      container.innerHTML = staffList.map(acc => {
-        const isSelected = acc.username === selectedUser ? 'selected' : '';
-        const statusPill = acc.active
-          ? `<span class="pill pill-ok">Active</span>`
-          : `<span class="pill pill-err">Revoked</span>`;
-        return `
-          <div class="quick-role-card ${isSelected} d-flex justify-content-between align-items-center" onclick="selectQuickAccount('${acc.username}')">
-            <div>
-              <div class="fw-bold small">${acc.name} <span class="text-secondary fw-normal">(${acc.username})</span></div>
-              <div class="text-secondary" style="font-size: 0.76rem;">Role: ${acc.role}</div>
-            </div>
-            ${statusPill}
-          </div>
-        `;
+    function renderQuickSelect() {
+      const sel = document.getElementById('quickAccountSelect');
+      sel.innerHTML = users.map(u => {
+        const tag = u.active ? '' : ' [Revoked]';
+        return `<option value="${u.username}">${u.name} (${u.role})${tag}</option>`;
       }).join('');
     }
 
-    function selectQuickAccount(username) {
-      document.getElementById('loginUsername').value = username;
-      document.getElementById('loginPassword').value = 'MDSW@2026';
-      document.getElementById('authAlertBox').innerHTML = '';
-      renderQuickAccounts();
+    function fillAccount(uname) {
+      document.getElementById('loginUser').value = uname;
+      document.getElementById('loginPass').value = '123456';
+      document.getElementById('authAlert').innerHTML = '';
     }
 
-    function handleLogin() {
-      const uname = document.getElementById('loginUsername').value.trim().toLowerCase();
-      const pass = document.getElementById('loginPassword').value;
-      const found = staffList.find(s => s.username.toLowerCase() === uname);
+    function doLogin() {
+      const uname = document.getElementById('loginUser').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const found = users.find(u => u.username.toLowerCase() === uname);
 
       if (!found) {
-        addLog(`Unknown (${uname || 'blank'})`, 'Failed login: unrecognized username', 'DENIED');
-        showAuthAlert('err', 'Login Denied: Account not found. This attempt has been recorded in Security Logs.');
+        pushLog(uname || 'unknown', 'Failed log in attempt', 'DENIED');
+        showAuthMsg('err', 'Account not found. Recorded in Security Logs.');
         return;
       }
 
       if (!found.active) {
-        addLog(`${found.name} (${found.role})`, 'Blocked login from revoked/offboarded account', 'DENIED');
-        showAuthAlert('err', `Access Blocked: Account "${found.username}" was revoked during offboarding. Event logged.`);
+        pushLog(`${found.name} (${found.role})`, 'Blocked log in from revoked account', 'DENIED');
+        showAuthMsg('err', 'Account is revoked. Log in blocked and recorded in Security Logs.');
         return;
       }
 
       if (pass !== found.password) {
-        addLog(`${found.name} (${found.role})`, 'Failed login: incorrect passcode', 'DENIED');
-        showAuthAlert('err', 'Authentication Failed: Invalid passcode. Attempt recorded in Security Logs.');
+        pushLog(`${found.name} (${found.role})`, 'Incorrect password on log in', 'DENIED');
+        showAuthMsg('err', 'Wrong password. Recorded in Security Logs.');
         return;
       }
 
-      currentUser = found;
-      addLog(`${currentUser.name} (${currentUser.role})`, 'Authenticated into MDSW District 1 Portal', 'ALLOWED');
-      enterPortal();
+      activeUser = found;
+      pushLog(`${activeUser.name} (${activeUser.role})`, 'Logged in to portal', 'ALLOWED');
+      openPortal();
     }
 
-    function simulateWrongPassword() {
-      const uname = document.getElementById('loginUsername').value.trim() || 'm.santos';
-      addLog(`User (${uname})`, 'Failed login: invalid credential attempt', 'DENIED');
-      showAuthAlert('err', `Failed login simulated for "${uname}" and recorded in Security Logs.`);
-    }
-
-    function handleSignup() {
-      const fullName = document.getElementById('signupFullname').value.trim();
-      const uname = document.getElementById('signupUsername').value.trim().toLowerCase();
+    function doSignup() {
+      const name = document.getElementById('signupName').value.trim();
+      const uname = document.getElementById('signupUser').value.trim().toLowerCase();
       const role = document.getElementById('signupRole').value;
-      const pass = document.getElementById('signupPassword').value;
+      const pass = document.getElementById('signupPass').value;
 
-      if (!fullName || !uname || !pass) {
-        showAuthAlert('err', 'Please fill out all dummy registration fields.');
+      if (!name || !uname || !pass) {
+        showAuthMsg('err', 'Complete all fields first.');
         return;
       }
 
-      if (staffList.some(s => s.username.toLowerCase() === uname)) {
-        showAuthAlert('err', 'Username already exists in the sandbox roster.');
+      if (users.some(u => u.username.toLowerCase() === uname)) {
+        showAuthMsg('err', 'Username already exists.');
         return;
       }
 
-      const newStaff = {
-        username: uname,
-        name: `${fullName} (New)`,
-        role: role,
-        password: pass,
-        active: true
-      };
-
-      staffList.push(newStaff);
-      currentUser = newStaff;
-      addLog(`${newStaff.name} (${newStaff.role})`, 'Registered new dummy staff account and signed in', 'ALLOWED');
-      enterPortal();
+      const created = { username: uname, name, role, password: pass, active: true };
+      users.push(created);
+      activeUser = created;
+      pushLog(`${created.name} (${created.role})`, 'Created new account and logged in', 'ALLOWED');
+      openPortal();
     }
 
-    function enterPortal() {
+    function openPortal() {
       document.getElementById('authScreen').style.display = 'none';
       document.getElementById('portalScreen').style.display = 'block';
-      document.getElementById('feedbackBox').innerHTML = '';
+      document.getElementById('portalAlert').innerHTML = '';
       renderPortal();
     }
 
-    function logoutToGateway() {
-      addLog(`${currentUser.name} (${currentUser.role})`, 'Signed out of portal session', 'ALLOWED');
+    function doLogout() {
+      pushLog(`${activeUser.name} (${activeUser.role})`, 'Logged out', 'ALLOWED');
       document.getElementById('portalScreen').style.display = 'none';
       document.getElementById('authScreen').style.display = 'block';
-      document.getElementById('authAlertBox').innerHTML = '';
-      switchAuthMode('login');
-      renderQuickAccounts();
+      document.getElementById('authAlert').innerHTML = '';
+      switchAuth('login');
+      renderQuickSelect();
+      document.getElementById('quickAccountSelect').value = activeUser.username;
+      document.getElementById('loginUser').value = activeUser.username;
+      document.getElementById('loginPass').value = '123456';
     }
 
     function openTab(tabId, btn) {
-      document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
-      document.querySelectorAll('.demo-tab-btn').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.demo-tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }
 
     function renderPortal() {
-      document.getElementById('activeUserLabel').textContent = `${currentUser.name} (${currentUser.username})`;
-      document.getElementById('activeRoleBadge').textContent = currentUser.role;
-      document.getElementById('roleInfoText').innerHTML = `<strong>Active Policy (${currentUser.role}):</strong> ${roleNotes[currentUser.role]}`;
+      document.getElementById('currentUserText').textContent = `${activeUser.name} (${activeUser.username})`;
+      document.getElementById('currentRoleBadge').textContent = activeUser.role;
+      document.getElementById('roleSummary').innerHTML = `<strong>${activeUser.role}:</strong> ${roleDesc[activeUser.role]}`;
 
-      const switcher = document.getElementById('quickRoleSwitcher');
-      switcher.innerHTML = staffList.filter(s => s.active).map(s => {
-        const sel = s.username === currentUser.username ? 'selected' : '';
-        return `<option value="${s.username}" ${sel}>Switch: ${s.name} (${s.role})</option>`;
+      const switcher = document.getElementById('roleSwitcher');
+      switcher.innerHTML = users.filter(u => u.active).map(u => {
+        const sel = u.username === activeUser.username ? 'selected' : '';
+        return `<option value="${u.username}" ${sel}>${u.name} (${u.role})</option>`;
       }).join('');
 
       renderRecords();
       renderStaff();
-      renderPatch();
+      renderPatches();
       renderLogs();
-      updateMetrics();
-    }
-
-    function updateMetrics() {
-      document.getElementById('metricRecords').textContent = dataLost ? '0 (Offline)' : `${records.length} Active`;
-      const activeCnt = staffList.filter(s => s.active).length;
-      const revCnt = staffList.filter(s => !s.active).length;
-      document.getElementById('metricStaff').textContent = `${activeCnt} Active / ${revCnt} Revoked`;
-      document.getElementById('metricLogs').textContent = `${logs.length} Logged`;
-      const patchedCnt = patchList.filter(p => p.patched).length;
-      document.getElementById('metricPatches').textContent = `${patchedCnt} / ${patchList.length} Updated`;
     }
 
     function renderRecords() {
-      const notice = document.getElementById('recordNotice');
-      const wrap = document.getElementById('recordTableWrap');
-      const tbody = document.getElementById('recordRows');
+      const alertBox = document.getElementById('recordAlert');
+      const wrap = document.getElementById('recordWrap');
+      const body = document.getElementById('recordBody');
 
-      if (currentUser.role === 'IT / System Administrator') {
-        notice.innerHTML = `<div class="alert alert-danger py-2 px-3 small mb-3">Access Denied: IT / System Administrator cannot view solo parent records due to role separation.</div>`;
+      if (activeUser.role === 'IT / System Administrator') {
+        alertBox.innerHTML = `<div class="alert alert-danger py-2 px-3 small mb-3">Access Denied: IT / System Administrator cannot view solo parent records.</div>`;
         wrap.style.display = 'none';
         return;
       }
 
       wrap.style.display = 'block';
-      if (currentUser.role === 'Intake Encoder') {
-        notice.innerHTML = `<div class="info-strip">Least Privilege Active: Case details are hidden from the Intake Encoder role.</div>`;
-      } else {
-        notice.innerHTML = '';
-      }
+      alertBox.innerHTML = activeUser.role === 'Intake Encoder'
+        ? `<div class="info-strip">Case details are hidden for Intake Encoder.</div>`
+        : '';
 
-      if (dataLost) {
-        tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger fw-semibold py-3">Records unavailable due to simulated data loss. Open Tab 4 to restore from backup.</td></tr>`;
+      if (lostData) {
+        body.innerHTML = `<tr><td colspan="5" class="text-center text-danger fw-semibold py-3">Data loss simulated. Go to Tab 4 to restore.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = records.map(r => {
-        const detailText = currentUser.role === 'Intake Encoder' ? 'Hidden' : r.notes;
+      body.innerHTML = records.map(r => {
+        const details = activeUser.role === 'Intake Encoder' ? 'Hidden' : r.notes;
         const badge = r.status === 'Approved'
           ? `<span class="pill pill-ok">Approved</span>`
           : `<span class="pill pill-warn">Pending</span>`;
@@ -845,171 +630,165 @@
             <td class="fw-semibold">${r.id}</td>
             <td>${r.name}</td>
             <td>${r.brgy}</td>
-            <td>${detailText}</td>
+            <td>${details}</td>
             <td>${badge}</td>
           </tr>
         `;
       }).join('');
     }
 
-    function testAddRecord() {
-      const actor = `${currentUser.name} (${currentUser.role})`;
-      if (currentUser.role !== 'Intake Encoder') {
-        addLog(actor, 'Attempted to add sample record', 'DENIED');
-        showMsg('no', 'Access Denied: Only Intake Encoder can add sample records.');
+    function addRecord() {
+      const actor = `${activeUser.name} (${activeUser.role})`;
+      if (activeUser.role !== 'Intake Encoder') {
+        pushLog(actor, 'Blocked from adding record', 'DENIED');
+        showPortalMsg('no', 'Access Denied: Intake Encoder only.');
         return;
       }
-      if (dataLost) {
-        showMsg('warn', 'Cannot add record while data loss simulation is active.');
+      if (lostData) {
+        showPortalMsg('warn', 'Restore backup first.');
         return;
       }
-      const num = records.length + 1;
+      const n = records.length + 1;
       records.push({
-        id: `SP-D1-0${num}`,
-        name: `Sample Parent ${num} (Dummy)`,
+        id: `SP-D1-0${n}`,
+        name: `Sample Parent ${n}`,
         brgy: 'Brgy. 105, Tondo I',
-        notes: 'New intake entry',
+        notes: 'New intake record',
         status: 'Pending'
       });
-      addLog(actor, 'Added sample solo parent record', 'ALLOWED');
-      showMsg('ok', 'Sample record added.');
+      pushLog(actor, 'Added new record', 'ALLOWED');
+      showPortalMsg('ok', 'Record added.');
       renderRecords();
-      updateMetrics();
     }
 
-    function testApproveRecord() {
-      const actor = `${currentUser.name} (${currentUser.role})`;
-      if (currentUser.role !== 'Division Head') {
-        addLog(actor, 'Attempted to approve record', 'DENIED');
-        showMsg('no', 'Access Denied: Only Division Head can approve records.');
+    function approveRecord() {
+      const actor = `${activeUser.name} (${activeUser.role})`;
+      if (activeUser.role !== 'Division Head') {
+        pushLog(actor, 'Blocked from approving record', 'DENIED');
+        showPortalMsg('no', 'Access Denied: Division Head only.');
         return;
       }
       if (records.length > 0) {
         records[0].status = 'Approved';
-        addLog(actor, 'Approved solo parent record', 'ALLOWED');
-        showMsg('ok', 'First record marked as Approved.');
+        pushLog(actor, 'Approved first record', 'ALLOWED');
+        showPortalMsg('ok', 'Record approved.');
         renderRecords();
       }
     }
 
     function renderStaff() {
-      const tbody = document.getElementById('staffRows');
-      tbody.innerHTML = staffList.map((s, i) => {
-        const st = s.active
+      const body = document.getElementById('staffBody');
+      body.innerHTML = users.map((u, i) => {
+        const badge = u.active
           ? `<span class="pill pill-ok">Active</span>`
           : `<span class="pill pill-err">Revoked</span>`;
-        const btnText = s.active ? 'Revoke Access' : 'Restore Access';
+        const label = u.active ? 'Revoke Access' : 'Restore Access';
         return `
           <tr>
-            <td class="fw-semibold">${s.username}</td>
-            <td>${s.name}</td>
-            <td>${s.role}</td>
-            <td>${st}</td>
-            <td><button class="btn btn-sm btn-outline-danger" onclick="toggleStaff(${i})">${btnText}</button></td>
+            <td class="fw-semibold">${u.username}</td>
+            <td>${u.name}</td>
+            <td>${u.role}</td>
+            <td>${badge}</td>
+            <td><button class="btn btn-sm btn-outline-danger" onclick="toggleUser(${i})">${label}</button></td>
           </tr>
         `;
       }).join('');
     }
 
-    function toggleStaff(i) {
-      const actor = `${currentUser.name} (${currentUser.role})`;
-      if (currentUser.role !== 'IT / System Administrator') {
-        addLog(actor, 'Attempted to modify staff access', 'DENIED');
-        showMsg('no', 'Access Denied: Only IT / System Administrator can revoke or restore access.');
+    function toggleUser(i) {
+      const actor = `${activeUser.name} (${activeUser.role})`;
+      if (activeUser.role !== 'IT / System Administrator') {
+        pushLog(actor, 'Blocked from changing staff access', 'DENIED');
+        showPortalMsg('no', 'Access Denied: IT / System Administrator only.');
         return;
       }
-      if (staffList[i].username === currentUser.username) {
-        showMsg('warn', 'Cannot revoke the currently signed-in administrator account.');
+      if (users[i].username === activeUser.username) {
+        showPortalMsg('warn', 'Cannot revoke currently logged-in admin.');
         return;
       }
-      staffList[i].active = !staffList[i].active;
-      const msg = staffList[i].active
-        ? `Restored access for ${staffList[i].name}`
-        : `Revoked access for ${staffList[i].name} (Blocked from Sign In)`;
-      addLog(actor, msg, 'ALLOWED');
-      showMsg('ok', msg);
+      users[i].active = !users[i].active;
+      const msg = users[i].active
+        ? `Restored access for ${users[i].name}`
+        : `Revoked access for ${users[i].name}`;
+      pushLog(actor, msg, 'ALLOWED');
+      showPortalMsg('ok', msg);
       renderPortal();
     }
 
-    function testFailedLogin() {
-      const actor = `${currentUser.name} (${currentUser.role})`;
-      addLog(actor, 'Alert: Repeated failed login attempts detected on workstation', 'ALERT');
-      showMsg('warn', 'Alert logged: Repeated failed login attempts detected.');
+    function triggerLoginAlert() {
+      pushLog(`${activeUser.name} (${activeUser.role})`, 'Alert: Repeated failed log in attempts', 'ALERT');
+      showPortalMsg('warn', 'Failed log in alert logged.');
     }
 
-    function testUsbAlert() {
-      const actor = `${currentUser.name} (${currentUser.role})`;
-      addLog(actor, 'Alert: Unauthorized USB file transfer blocked', 'ALERT');
-      showMsg('warn', 'Alert logged: Unauthorized USB file transfer blocked.');
+    function triggerUsbAlert() {
+      pushLog(`${activeUser.name} (${activeUser.role})`, 'Alert: Unauthorized USB transfer blocked', 'ALERT');
+      showPortalMsg('warn', 'USB block alert logged.');
     }
 
-    function renderPatch() {
-      const tbody = document.getElementById('patchRows');
-      tbody.innerHTML = patchList.map((p, i) => {
-        const st = p.patched
-          ? `<span class="pill pill-ok">Patched</span>`
-          : `<span class="pill pill-err">Unpatched</span>`;
-        const btn = p.patched
-          ? `<span class="text-secondary small">Verified</span>`
-          : `<button class="btn btn-primary-navy" onclick="applyPatch(${i})">Apply Patch</button>`;
+    function renderPatches() {
+      const body = document.getElementById('patchBody');
+      body.innerHTML = patches.map((p, i) => {
+        const badge = p.done
+          ? `<span class="pill pill-ok">Updated</span>`
+          : `<span class="pill pill-err">Pending</span>`;
+        const btn = p.done
+          ? `<span class="text-secondary small">Done</span>`
+          : `<button class="btn btn-primary-navy" onclick="applyUpdate(${i})">Apply Update</button>`;
         return `
           <tr>
             <td class="fw-semibold">${p.pc}</td>
             <td>${p.issue}</td>
-            <td>${st}</td>
+            <td>${badge}</td>
             <td>${btn}</td>
           </tr>
         `;
       }).join('');
     }
 
-    function applyPatch(i) {
-      const actor = `${currentUser.name} (${currentUser.role})`;
-      if (currentUser.role !== 'IT / System Administrator') {
-        addLog(actor, 'Attempted to apply workstation patch', 'DENIED');
-        showMsg('no', 'Access Denied: Only IT / System Administrator can apply workstation patches.');
+    function applyUpdate(i) {
+      const actor = `${activeUser.name} (${activeUser.role})`;
+      if (activeUser.role !== 'IT / System Administrator') {
+        pushLog(actor, 'Blocked from applying update', 'DENIED');
+        showPortalMsg('no', 'Access Denied: IT / System Administrator only.');
         return;
       }
-      patchList[i].patched = true;
-      addLog(actor, `Applied patch on ${patchList[i].pc}`, 'ALLOWED');
-      showMsg('ok', `Patch applied and verified on ${patchList[i].pc}.`);
-      renderPatch();
-      updateMetrics();
+      patches[i].done = true;
+      pushLog(actor, `Updated ${patches[i].pc}`, 'ALLOWED');
+      showPortalMsg('ok', `${patches[i].pc} updated.`);
+      renderPatches();
     }
 
-    function testDataLoss() {
-      const actor = `${currentUser.name} (${currentUser.role})`;
-      if (currentUser.role !== 'IT / System Administrator') {
-        addLog(actor, 'Attempted to simulate data loss', 'DENIED');
-        showMsg('no', 'Access Denied: Only IT / System Administrator can run backup and recovery tests.');
+    function simLoss() {
+      const actor = `${activeUser.name} (${activeUser.role})`;
+      if (activeUser.role !== 'IT / System Administrator') {
+        pushLog(actor, 'Blocked from simulating data loss', 'DENIED');
+        showPortalMsg('no', 'Access Denied: IT / System Administrator only.');
         return;
       }
-      dataLost = true;
-      document.getElementById('backupStatusText').innerHTML = `Current State: <span class="pill pill-err">Simulated Data Loss (0 Records Visible)</span>`;
-      addLog(actor, 'Simulated solo parent record loss', 'ALERT');
-      showMsg('warn', 'Data loss simulated. Click Restore From Backup to recover.');
+      lostData = true;
+      document.getElementById('backupText').innerHTML = `Status: <span class="pill pill-err">Data Loss Simulated (0 Records)</span>`;
+      pushLog(actor, 'Simulated record loss', 'ALERT');
+      showPortalMsg('warn', 'Data loss simulated.');
       renderRecords();
-      updateMetrics();
     }
 
-    function testRestore() {
-      const actor = `${currentUser.name} (${currentUser.role})`;
-      if (currentUser.role !== 'IT / System Administrator') {
-        addLog(actor, 'Attempted to restore backup', 'DENIED');
-        showMsg('no', 'Access Denied: Only IT / System Administrator can restore backups.');
+    function restoreData() {
+      const actor = `${activeUser.name} (${activeUser.role})`;
+      if (activeUser.role !== 'IT / System Administrator') {
+        pushLog(actor, 'Blocked from restoring backup', 'DENIED');
+        showPortalMsg('no', 'Access Denied: IT / System Administrator only.');
         return;
       }
-      dataLost = false;
-      document.getElementById('backupStatusText').innerHTML = `Current State: <span class="pill pill-ok">Restored in 1.2s (Within RTO and RPO Targets)</span>`;
-      addLog(actor, 'Restored solo parent records from backup (1.2s)', 'ALLOWED');
-      showMsg('ok', 'Records restored in 1.2 seconds, meeting RTO and RPO targets.');
+      lostData = false;
+      document.getElementById('backupText').innerHTML = `Status: <span class="pill pill-ok">Restored in 1.2s (Within RTO / RPO)</span>`;
+      pushLog(actor, 'Restored records from backup (1.2s)', 'ALLOWED');
+      showPortalMsg('ok', 'Backup restored.');
       renderRecords();
-      updateMetrics();
     }
 
     function renderLogs() {
-      const tbody = document.getElementById('logRows');
-      tbody.innerHTML = logs.map(l => {
+      const body = document.getElementById('logBody');
+      body.innerHTML = logs.map(l => {
         const badge = l.result === 'ALLOWED'
           ? `<span class="pill pill-ok">ALLOWED</span>`
           : `<span class="pill pill-err">${l.result}</span>`;
@@ -1017,23 +796,23 @@
           <tr>
             <td>${l.time}</td>
             <td>${l.actor}</td>
-            <td>${l.event}</td>
+            <td>${l.activity}</td>
             <td>${badge}</td>
           </tr>
         `;
       }).join('');
     }
 
-    document.getElementById('quickRoleSwitcher').addEventListener('change', function (e) {
-      const chosen = staffList.find(s => s.username === e.target.value);
+    document.getElementById('roleSwitcher').addEventListener('change', function (e) {
+      const chosen = users.find(u => u.username === e.target.value);
       if (chosen) {
-        currentUser = chosen;
-        addLog(`${currentUser.name} (${currentUser.role})`, 'Switched active session account', 'ALLOWED');
+        activeUser = chosen;
+        pushLog(`${activeUser.name} (${activeUser.role})`, 'Switched active user', 'ALLOWED');
         renderPortal();
       }
     });
 
-    renderQuickAccounts();
+    renderQuickSelect();
   </script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
